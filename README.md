@@ -1,5 +1,13 @@
 Pytorch Implementation of the CompleNet 2018 paper "[Modularity Optimization as a Training Criterion for Graph Neural Networks](papers/Modularity%20optimization%20as%20a%20training%20criterion%20for%20graph%20neural%20networks.pdf)".
 
+#### Installation:
+
+The pinned versions need Python 3.8, 3.9 or 3.10.
+
+```
+pip install -r requirements.txt
+```
+
 #### Usage: 
 
 ```
@@ -28,7 +36,8 @@ Number of runs to average, each with a new random train/test split
 
 #### Results
 
-Each row of Table 1 in the paper (accuracy on Cora) is one command, for example for Chebnet-mod:
+Each neural model in Table 1 of the paper (accuracy on Cora) is one command, for example for Chebnet-mod. The ICA baseline
+is only available as the original code in [`legacy/`](legacy).
 
 ```
 python run.py --encoder cheb --weight 0.5 --epochs 100 --runs 20 --n_label_per_class 5 8 11 14 17 20
@@ -50,3 +59,18 @@ The paper's experiments were run with TensorFlow. This is what the PyTorch code 
 - [`results/`](results): logs of the original experiments, including Citeseer and Pubmed results that are not in the paper
 - [`legacy/`](legacy): the original TensorFlow code and the ICA baseline
 - [`supplementary/`](supplementary): related experiments that were not published
+
+#### Citation
+
+```
+@inproceedings{murata2018modularity,
+  title     = {Modularity Optimization as a Training Criterion for Graph Neural Networks},
+  author    = {Murata, Tsuyoshi and Afzal, Naveed},
+  booktitle = {Complex Networks IX},
+  series    = {Springer Proceedings in Complexity},
+  publisher = {Springer International Publishing},
+  pages     = {123--135},
+  year      = {2018},
+  doi       = {10.1007/978-3-319-73198-8_11}
+}
+```
