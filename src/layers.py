@@ -1,6 +1,9 @@
-"""Same as: https://github.com/tkipf/pygcn/blob/master/pygcn/layers.py"""
+"""Adapted from: https://github.com/tkipf/pygcn/blob/master/pygcn/layers.py
 
-import math
+Initialisation and the default of no bias follow the TensorFlow version (https://github.com/tkipf/gcn),
+which the experiments in the paper were run with.
+"""
+
 import torch
 from torch.nn.parameter import Parameter
 from torch.nn.modules.module import Module
@@ -10,7 +13,7 @@ class GraphConvolution(Module):
     Simple GCN layer, similar to https://arxiv.org/abs/1609.02907
     """
 
-    def __init__(self, in_features, out_features, bias=True):
+    def __init__(self, in_features, out_features, bias=False):
         super(GraphConvolution, self).__init__()
         self.in_features = in_features
         self.out_features = out_features
@@ -22,10 +25,9 @@ class GraphConvolution(Module):
         self.reset_parameters()
 
     def reset_parameters(self):
-        stdv = 1. / math.sqrt(self.weight.size(1))
-        self.weight.data.uniform_(-stdv, stdv)
+        torch.nn.init.xavier_uniform_(self.weight)
         if self.bias is not None:
-            self.bias.data.uniform_(-stdv, stdv)
+            torch.nn.init.zeros_(self.bias)
 
     def forward(self, input, adj):
         support = torch.mm(input, self.weight)
@@ -39,3 +41,17 @@ class GraphConvolution(Module):
         return self.__class__.__name__ + ' (' \
                + str(self.in_features) + ' -> ' \
                + str(self.out_features) + ')'
+
+class ChebConvolution(Module):
+    """
+    ChebNet layer (https://arxiv.org/abs/1606.09375): one weight matrix per Chebyshev polynomial,
+    T_0 to T_order. Takes the list of polynomials from chebyshev_polynomials() instead of a single matrix.
+    """
+
+    def __init__(self, in_features, out_features, order):
+        super(ChebConvolution, self).__init__()
+        self.convs = torch.nn.ModuleList(
+            [GraphConvolution(in_features, out_features) for _ in range(order + 1)])
+
+    def forward(self, input, supports):
+        return sum(conv(input, support) for conv, support in zip(self.convs, supports))

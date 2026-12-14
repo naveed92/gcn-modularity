@@ -6,7 +6,7 @@ import torch
 import pickle as pkl
 
 import scipy.sparse as sp
-from scipy.sparse.linalg.eigen.arpack import eigsh
+from scipy.sparse.linalg import eigsh
 
 from sknetwork.data import from_adjacency_list
 
@@ -100,6 +100,18 @@ def load_data(dataset_str):
     idx_val = list(range(len(y), len(y)+500))
 
     return adj, features, labels, idx_train, idx_test, idx_val
+
+def split_data(labels, n_train, n_test=1000, n_val=500):
+    """
+    Random split used in the paper: n_train labelled nodes per class for training, then n_test and n_val
+    nodes from the remaining labelled ones. Labels are class ids, -1 for unlabelled nodes.
+    """
+    labels = np.asarray(labels)
+    idx_train = np.concatenate([np.random.choice(np.where(labels == c)[0], n_train, replace=False)
+                                for c in range(labels.max() + 1)])
+    rest = np.setdiff1d(np.where(labels >= 0)[0], idx_train)
+    rest = np.random.permutation(rest)[:n_test + n_val]
+    return tuple(torch.LongTensor(np.sort(idx)) for idx in (idx_train, rest[:n_test], rest[n_test:]))
 
 def accuracy(output, labels):
     preds = output.max(1)[1].type_as(labels)

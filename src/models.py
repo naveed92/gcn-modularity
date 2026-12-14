@@ -1,99 +1,83 @@
 """Adapted From: https://github.com/tkipf/pygcn/blob/master/pygcn/models.py"""
 
+import numpy as np
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from src.layers import GraphConvolution
+from src.layers import GraphConvolution, ChebConvolution
 
-import numpy as np
 
 class GCN(nn.Module):
-    """Graph Convolutional Network"""
+    """Two-layer graph convolutional network. cheb_order=None gives Kipf's GCN, an integer K gives a K-th order ChebNet"""
 
-    def __init__(self, nfeat, nhid, nclass, dropout):
+    def __init__(self, nfeat, nhid, nclass, dropout, cheb_order=None):
         super().__init__()
-        self.gc1 = GraphConvolution(nfeat, nhid)
-        self.gc2 = GraphConvolution(nhid, nclass)
+        if cheb_order is None:
+            self.gc1 = GraphConvolution(nfeat, nhid)
+            self.gc2 = GraphConvolution(nhid, nclass)
+        else:
+            self.gc1 = ChebConvolution(nfeat, nhid, cheb_order)
+            self.gc2 = ChebConvolution(nhid, nclass, cheb_order)
         self.dropout = dropout
+
+    def param_groups(self, weight_decay):
+        """Weight decay on the first layer only, as in the experiments in the paper"""
+        return [{'params': list(self.gc1.parameters()), 'weight_decay': weight_decay},
+                {'params': list(self.gc2.parameters()), 'weight_decay': 0.}]
+
+    def hidden(self, x, adj):
+        # x is sparse: only its non-zero values need dropout
+        x = torch.sparse_coo_tensor(x.indices(), F.dropout(x.values(), self.dropout, training=self.training), x.shape)
+        return F.relu(self.gc1(x, adj))
+
+    def output(self, h, adj):
+        h = F.dropout(h, self.dropout, training=self.training)
+        return F.log_softmax(self.gc2(h, adj), dim=1)
 
     def forward(self, x, adj):
-        x = F.relu(self.gc1(x, adj))
-        x = F.dropout(x, self.dropout, training=self.training)
-        x = self.gc2(x, adj)
-        return F.log_softmax(x, dim=1)
-    
-    def loss(self, probs, y, loss_idx):
-        return F.nll_loss(probs[loss_idx], y[loss_idx])
-    
-class GCNMod(nn.Module):
-    """Graph Convolutional Network with modified loss function to incorporate network community structure"""
+        return self.output(self.hidden(x, adj), adj)
 
-    def __init__(self, nfeat, nhid, nclass, dropout, adj, weight=0.5):
-        super().__init__()
-        self.gc1 = GraphConvolution(nfeat, nhid)
-        self.gc2 = GraphConvolution(nhid, nclass)
-        self.dropout = dropout
-        
+    def loss(self, x, adj, y, loss_idx):
+        return F.nll_loss(self.forward(x, adj)[loss_idx], y[loss_idx])
+
+
+class GCNMod(GCN):
+    """GCN or ChebNet with a modularity term on the output layer, to incorporate network community structure"""
+
+    def __init__(self, nfeat, nhid, nclass, dropout, adj, weight=0.5, cheb_order=None):
+        super().__init__(nfeat, nhid, nclass, dropout, cheb_order)
         self.weight = weight
-        
+
         A = adj.toarray()
         D = sum(A)
-        e = np.sum(A) / 2
-        B = A  - np.outer(D,D)/(2*e)
+        self.e = np.sum(A) / 2
+        B = A - np.outer(D, D) / (2 * self.e)
+        self.register_buffer('B', torch.FloatTensor(B), persistent=False)
 
-        self.e = e
-        self.B = torch.FloatTensor(B)
+    def modularity(self, H):
+        """Q = tr(H^T B H) / 2e for a soft community assignment H"""
+        return torch.sum(H * torch.matmul(self.B, H)) / (2 * self.e)
 
-    def forward(self, x, adj):
-        x = F.relu(self.gc1(x, adj))
-        x = F.dropout(x, self.dropout, training=self.training)
-        x = self.gc2(x, adj)
-        return F.log_softmax(x, dim=1)
-    
-    def loss(self, probs, y, loss_idx):
-        loss_train = F.nll_loss(probs[loss_idx], y[loss_idx])
-        softmax = F.softmax(probs, dim=1)
-        loss_mod = torch.trace(torch.matmul(torch.matmul(softmax.T, self.B), softmax)) * (1/(2*self.e))
-        loss = ((1-self.weight) * loss_train) -  (self.weight * loss_mod)
-        return loss
-    
-class GCNAux(nn.Module):
-    """Alternative form of GCNMod where a different 2nd layer is used to calculate the modularitiy optimization term, the first layer is shared"""
+    def loss(self, x, adj, y, loss_idx):
+        output = self.forward(x, adj)
+        loss_sup = F.nll_loss(output[loss_idx], y[loss_idx])
+        return (1 - self.weight) * loss_sup - self.weight * self.modularity(output.exp())
 
-    def __init__(self, nfeat, nhid, nclass, dropout, adj, weight=0.5):
-        super().__init__()
-        self.gc1 = GraphConvolution(nfeat, nhid)
-        self.gc2 = GraphConvolution(nhid, nclass)
-        self.aux = GraphConvolution(nhid, nclass)
-        self.dropout = dropout
-        self.weight = weight
-        
-        A = adj.toarray()
-        D = sum(A)
-        e = np.sum(A) / 2
-        B = A  - np.outer(D,D)/(2*e)
 
-        self.e = e
-        self.B = torch.FloatTensor(B)
+class GCNAux(GCNMod):
+    """GCNMod with the modularity term on a separate feed-forward layer, which shares the first graph convolution"""
 
-    def forward_int(self, x, adj):
-        x = F.relu(self.gc1(x, adj))
-        x = F.dropout(x, self.dropout, training=self.training)
-        return x
+    def __init__(self, nfeat, nhid, nclass, dropout, adj, weight=0.5, cheb_order=None):
+        super().__init__(nfeat, nhid, nclass, dropout, adj, weight, cheb_order)
+        self.aux = nn.Linear(nhid, nclass, bias=False)
+        nn.init.xavier_uniform_(self.aux.weight)
 
-    def forward_aux(self, x, adj):
-        x = self.forward_int(x, adj)
-        x = self.aux(x, adj)
-        return x
+    def param_groups(self, weight_decay):
+        return super().param_groups(weight_decay) + [{'params': list(self.aux.parameters()), 'weight_decay': weight_decay}]
 
-    def forward(self, x, adj):
-        x = self.forward_int(x, adj)
-        x = self.gc2(x, adj)
-        return F.log_softmax(x, dim=1)
-    
-    def loss(self, probs, h_aux, y, loss_idx):
-        loss_train = F.nll_loss(probs[loss_idx], y[loss_idx])
-        h_aux = F.softmax(h_aux, dim=1)
-        loss_mod = torch.trace(torch.matmul(torch.matmul(h_aux.T, self.B), h_aux)) * (1/(2*self.e))
-        loss = ((1-self.weight) * loss_train) -  (self.weight * loss_mod)
-        return loss
+    def loss(self, x, adj, y, loss_idx):
+        h = self.hidden(x, adj)
+        loss_sup = F.nll_loss(self.output(h, adj)[loss_idx], y[loss_idx])
+        h_aux = F.softmax(F.relu(self.aux(h)), dim=1)
+        return (1 - self.weight) * loss_sup - self.weight * self.modularity(h_aux)
