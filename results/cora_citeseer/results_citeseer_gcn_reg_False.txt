@@ -1,0 +1,399 @@
+Running for modularity constant value 0
+Running for 5 random training examples
+Run 0 for step 0 and 5 examples.
+Run 1 for step 0 and 5 examples.
+Run 2 for step 0 and 5 examples.
+Run 3 for step 0 and 5 examples.
+Run 4 for step 0 and 5 examples.
+Run 5 for step 0 and 5 examples.
+Run 6 for step 0 and 5 examples.
+Run 7 for step 0 and 5 examples.
+Run 8 for step 0 and 5 examples.
+Run 9 for step 0 and 5 examples.
+Run 10 for step 0 and 5 examples.
+Run 11 for step 0 and 5 examples.
+Run 12 for step 0 and 5 examples.
+Run 13 for step 0 and 5 examples.
+Run 14 for step 0 and 5 examples.
+Run 15 for step 0 and 5 examples.
+Run 16 for step 0 and 5 examples.
+Run 17 for step 0 and 5 examples.
+Run 18 for step 0 and 5 examples.
+Run 19 for step 0 and 5 examples.
+Optimization finished for 5 examples and modularity constant 0 with results [ 0.53985     0.48199623  0.01162826  0.01260844]
+Running for 8 random training examples
+Run 0 for step 0 and 8 examples.
+Run 1 for step 0 and 8 examples.
+Run 2 for step 0 and 8 examples.
+Run 3 for step 0 and 8 examples.
+Run 4 for step 0 and 8 examples.
+Run 5 for step 0 and 8 examples.
+Run 6 for step 0 and 8 examples.
+Run 7 for step 0 and 8 examples.
+Run 8 for step 0 and 8 examples.
+Run 9 for step 0 and 8 examples.
+Run 10 for step 0 and 8 examples.
+Run 11 for step 0 and 8 examples.
+Run 12 for step 0 and 8 examples.
+Run 13 for step 0 and 8 examples.
+Run 14 for step 0 and 8 examples.
+Run 15 for step 0 and 8 examples.
+Run 16 for step 0 and 8 examples.
+Run 17 for step 0 and 8 examples.
+Run 18 for step 0 and 8 examples.
+Run 19 for step 0 and 8 examples.
+Optimization finished for 8 examples and modularity constant 0 with results [ 0.6058      0.55946624  0.01065143  0.00931985]
+Running for 11 random training examples
+Run 0 for step 0 and 11 examples.
+Run 1 for step 0 and 11 examples.
+Run 2 for step 0 and 11 examples.
+Run 3 for step 0 and 11 examples.
+Run 4 for step 0 and 11 examples.
+Run 5 for step 0 and 11 examples.
+Run 6 for step 0 and 11 examples.
+Run 7 for step 0 and 11 examples.
+Run 8 for step 0 and 11 examples.
+Run 9 for step 0 and 11 examples.
+Run 10 for step 0 and 11 examples.
+Run 11 for step 0 and 11 examples.
+Run 12 for step 0 and 11 examples.
+Run 13 for step 0 and 11 examples.
+Run 14 for step 0 and 11 examples.
+Run 15 for step 0 and 11 examples.
+Run 16 for step 0 and 11 examples.
+Run 17 for step 0 and 11 examples.
+Run 18 for step 0 and 11 examples.
+Run 19 for step 0 and 11 examples.
+Optimization finished for 11 examples and modularity constant 0 with results [ 0.63925     0.59688793  0.00745113  0.00714316]
+Running for 14 random training examples
+Run 0 for step 0 and 14 examples.
+Run 1 for step 0 and 14 examples.
+Run 2 for step 0 and 14 examples.
+Run 3 for step 0 and 14 examples.
+Run 4 for step 0 and 14 examples.
+Run 5 for step 0 and 14 examples.
+Run 6 for step 0 and 14 examples.
+Run 7 for step 0 and 14 examples.
+Run 8 for step 0 and 14 examples.
+Run 9 for step 0 and 14 examples.
+Run 10 for step 0 and 14 examples.
+Run 11 for step 0 and 14 examples.
+Run 12 for step 0 and 14 examples.
+Run 13 for step 0 and 14 examples.
+Run 14 for step 0 and 14 examples.
+Run 15 for step 0 and 14 examples.
+Run 16 for step 0 and 14 examples.
+Run 17 for step 0 and 14 examples.
+Run 18 for step 0 and 14 examples.
+Run 19 for step 0 and 14 examples.
+Optimization finished for 14 examples and modularity constant 0 with results [ 0.65765     0.61669805  0.00474303  0.00452168]
+Running for 17 random training examples
+Run 0 for step 0 and 17 examples.
+Run 1 for step 0 and 17 examples.
+Run 2 for step 0 and 17 examples.
+Run 3 for step 0 and 17 examples.
+Run 4 for step 0 and 17 examples.
+Run 5 for step 0 and 17 examples.
+Run 6 for step 0 and 17 examples.
+Run 7 for step 0 and 17 examples.
+Run 8 for step 0 and 17 examples.
+Run 9 for step 0 and 17 examples.
+Run 10 for step 0 and 17 examples.
+Run 11 for step 0 and 17 examples.
+Run 12 for step 0 and 17 examples.
+Run 13 for step 0 and 17 examples.
+Run 14 for step 0 and 17 examples.
+Run 15 for step 0 and 17 examples.
+Run 16 for step 0 and 17 examples.
+Run 17 for step 0 and 17 examples.
+Run 18 for step 0 and 17 examples.
+Run 19 for step 0 and 17 examples.
+Optimization finished for 17 examples and modularity constant 0 with results [ 0.66695     0.62702777  0.00480077  0.00519475]
+Running for 20 random training examples
+Run 0 for step 0 and 20 examples.
+Run 1 for step 0 and 20 examples.
+Run 2 for step 0 and 20 examples.
+Run 3 for step 0 and 20 examples.
+Run 4 for step 0 and 20 examples.
+Run 5 for step 0 and 20 examples.
+Run 6 for step 0 and 20 examples.
+Run 7 for step 0 and 20 examples.
+Run 8 for step 0 and 20 examples.
+Run 9 for step 0 and 20 examples.
+Run 10 for step 0 and 20 examples.
+Run 11 for step 0 and 20 examples.
+Run 12 for step 0 and 20 examples.
+Run 13 for step 0 and 20 examples.
+Run 14 for step 0 and 20 examples.
+Run 15 for step 0 and 20 examples.
+Run 16 for step 0 and 20 examples.
+Run 17 for step 0 and 20 examples.
+Run 18 for step 0 and 20 examples.
+Run 19 for step 0 and 20 examples.
+Optimization finished for 20 examples and modularity constant 0 with results [ 0.67795     0.63774259  0.00451635  0.00487121]
+Running for modularity constant value 0.1
+Running for 5 random training examples
+Run 0 for step 0.1 and 5 examples.
+Run 1 for step 0.1 and 5 examples.
+Run 2 for step 0.1 and 5 examples.
+Run 3 for step 0.1 and 5 examples.
+Run 4 for step 0.1 and 5 examples.
+Run 5 for step 0.1 and 5 examples.
+Run 6 for step 0.1 and 5 examples.
+Run 7 for step 0.1 and 5 examples.
+Run 8 for step 0.1 and 5 examples.
+Run 9 for step 0.1 and 5 examples.
+Run 10 for step 0.1 and 5 examples.
+Run 11 for step 0.1 and 5 examples.
+Run 12 for step 0.1 and 5 examples.
+Run 13 for step 0.1 and 5 examples.
+Run 14 for step 0.1 and 5 examples.
+Run 15 for step 0.1 and 5 examples.
+Run 16 for step 0.1 and 5 examples.
+Run 17 for step 0.1 and 5 examples.
+Run 18 for step 0.1 and 5 examples.
+Run 19 for step 0.1 and 5 examples.
+Optimization finished for 5 examples and modularity constant 0.1 with results [ 0.5462      0.49148459  0.01305117  0.0134293 ]
+Running for 8 random training examples
+Run 0 for step 0.1 and 8 examples.
+Run 1 for step 0.1 and 8 examples.
+Run 2 for step 0.1 and 8 examples.
+Run 3 for step 0.1 and 8 examples.
+Run 4 for step 0.1 and 8 examples.
+Run 5 for step 0.1 and 8 examples.
+Run 6 for step 0.1 and 8 examples.
+Run 7 for step 0.1 and 8 examples.
+Run 8 for step 0.1 and 8 examples.
+Run 9 for step 0.1 and 8 examples.
+Run 10 for step 0.1 and 8 examples.
+Run 11 for step 0.1 and 8 examples.
+Run 12 for step 0.1 and 8 examples.
+Run 13 for step 0.1 and 8 examples.
+Run 14 for step 0.1 and 8 examples.
+Run 15 for step 0.1 and 8 examples.
+Run 16 for step 0.1 and 8 examples.
+Run 17 for step 0.1 and 8 examples.
+Run 18 for step 0.1 and 8 examples.
+Run 19 for step 0.1 and 8 examples.
+Optimization finished for 8 examples and modularity constant 0.1 with results [ 0.6015      0.55215348  0.00959258  0.00726404]
+Running for 11 random training examples
+Run 0 for step 0.1 and 11 examples.
+Run 1 for step 0.1 and 11 examples.
+Run 2 for step 0.1 and 11 examples.
+Run 3 for step 0.1 and 11 examples.
+Run 4 for step 0.1 and 11 examples.
+Run 5 for step 0.1 and 11 examples.
+Run 6 for step 0.1 and 11 examples.
+Run 7 for step 0.1 and 11 examples.
+Run 8 for step 0.1 and 11 examples.
+Run 9 for step 0.1 and 11 examples.
+Run 10 for step 0.1 and 11 examples.
+Run 11 for step 0.1 and 11 examples.
+Run 12 for step 0.1 and 11 examples.
+Run 13 for step 0.1 and 11 examples.
+Run 14 for step 0.1 and 11 examples.
+Run 15 for step 0.1 and 11 examples.
+Run 16 for step 0.1 and 11 examples.
+Run 17 for step 0.1 and 11 examples.
+Run 18 for step 0.1 and 11 examples.
+Run 19 for step 0.1 and 11 examples.
+Optimization finished for 11 examples and modularity constant 0.1 with results [ 0.63395     0.59386655  0.00815183  0.00798806]
+Running for 14 random training examples
+Run 0 for step 0.1 and 14 examples.
+Run 1 for step 0.1 and 14 examples.
+Run 2 for step 0.1 and 14 examples.
+Run 3 for step 0.1 and 14 examples.
+Run 4 for step 0.1 and 14 examples.
+Run 5 for step 0.1 and 14 examples.
+Run 6 for step 0.1 and 14 examples.
+Run 7 for step 0.1 and 14 examples.
+Run 8 for step 0.1 and 14 examples.
+Run 9 for step 0.1 and 14 examples.
+Run 10 for step 0.1 and 14 examples.
+Run 11 for step 0.1 and 14 examples.
+Run 12 for step 0.1 and 14 examples.
+Run 13 for step 0.1 and 14 examples.
+Run 14 for step 0.1 and 14 examples.
+Run 15 for step 0.1 and 14 examples.
+Run 16 for step 0.1 and 14 examples.
+Run 17 for step 0.1 and 14 examples.
+Run 18 for step 0.1 and 14 examples.
+Run 19 for step 0.1 and 14 examples.
+Optimization finished for 14 examples and modularity constant 0.1 with results [ 0.6549      0.61455509  0.00608354  0.00570501]
+Running for 17 random training examples
+Run 0 for step 0.1 and 17 examples.
+Run 1 for step 0.1 and 17 examples.
+Run 2 for step 0.1 and 17 examples.
+Run 3 for step 0.1 and 17 examples.
+Run 4 for step 0.1 and 17 examples.
+Run 5 for step 0.1 and 17 examples.
+Run 6 for step 0.1 and 17 examples.
+Run 7 for step 0.1 and 17 examples.
+Run 8 for step 0.1 and 17 examples.
+Run 9 for step 0.1 and 17 examples.
+Run 10 for step 0.1 and 17 examples.
+Run 11 for step 0.1 and 17 examples.
+Run 12 for step 0.1 and 17 examples.
+Run 13 for step 0.1 and 17 examples.
+Run 14 for step 0.1 and 17 examples.
+Run 15 for step 0.1 and 17 examples.
+Run 16 for step 0.1 and 17 examples.
+Run 17 for step 0.1 and 17 examples.
+Run 18 for step 0.1 and 17 examples.
+Run 19 for step 0.1 and 17 examples.
+Optimization finished for 17 examples and modularity constant 0.1 with results [ 0.6723      0.62939583  0.0047382   0.00438882]
+Running for 20 random training examples
+Run 0 for step 0.1 and 20 examples.
+Run 1 for step 0.1 and 20 examples.
+Run 2 for step 0.1 and 20 examples.
+Run 3 for step 0.1 and 20 examples.
+Run 4 for step 0.1 and 20 examples.
+Run 5 for step 0.1 and 20 examples.
+Run 6 for step 0.1 and 20 examples.
+Run 7 for step 0.1 and 20 examples.
+Run 8 for step 0.1 and 20 examples.
+Run 9 for step 0.1 and 20 examples.
+Run 10 for step 0.1 and 20 examples.
+Run 11 for step 0.1 and 20 examples.
+Run 12 for step 0.1 and 20 examples.
+Run 13 for step 0.1 and 20 examples.
+Run 14 for step 0.1 and 20 examples.
+Run 15 for step 0.1 and 20 examples.
+Run 16 for step 0.1 and 20 examples.
+Run 17 for step 0.1 and 20 examples.
+Run 18 for step 0.1 and 20 examples.
+Run 19 for step 0.1 and 20 examples.
+Optimization finished for 20 examples and modularity constant 0.1 with results [ 0.675       0.63789259  0.0068644   0.00564677]
+Running for modularity constant value 0.5
+Running for 5 random training examples
+Run 0 for step 0.5 and 5 examples.
+Run 1 for step 0.5 and 5 examples.
+Run 2 for step 0.5 and 5 examples.
+Run 3 for step 0.5 and 5 examples.
+Run 4 for step 0.5 and 5 examples.
+Run 5 for step 0.5 and 5 examples.
+Run 6 for step 0.5 and 5 examples.
+Run 7 for step 0.5 and 5 examples.
+Run 8 for step 0.5 and 5 examples.
+Run 9 for step 0.5 and 5 examples.
+Run 10 for step 0.5 and 5 examples.
+Run 11 for step 0.5 and 5 examples.
+Run 12 for step 0.5 and 5 examples.
+Run 13 for step 0.5 and 5 examples.
+Run 14 for step 0.5 and 5 examples.
+Run 15 for step 0.5 and 5 examples.
+Run 16 for step 0.5 and 5 examples.
+Run 17 for step 0.5 and 5 examples.
+Run 18 for step 0.5 and 5 examples.
+Run 19 for step 0.5 and 5 examples.
+Optimization finished for 5 examples and modularity constant 0.5 with results [ 0.5788      0.51811698  0.01059684  0.01155083]
+Running for 8 random training examples
+Run 0 for step 0.5 and 8 examples.
+Run 1 for step 0.5 and 8 examples.
+Run 2 for step 0.5 and 8 examples.
+Run 3 for step 0.5 and 8 examples.
+Run 4 for step 0.5 and 8 examples.
+Run 5 for step 0.5 and 8 examples.
+Run 6 for step 0.5 and 8 examples.
+Run 7 for step 0.5 and 8 examples.
+Run 8 for step 0.5 and 8 examples.
+Run 9 for step 0.5 and 8 examples.
+Run 10 for step 0.5 and 8 examples.
+Run 11 for step 0.5 and 8 examples.
+Run 12 for step 0.5 and 8 examples.
+Run 13 for step 0.5 and 8 examples.
+Run 14 for step 0.5 and 8 examples.
+Run 15 for step 0.5 and 8 examples.
+Run 16 for step 0.5 and 8 examples.
+Run 17 for step 0.5 and 8 examples.
+Run 18 for step 0.5 and 8 examples.
+Run 19 for step 0.5 and 8 examples.
+Optimization finished for 8 examples and modularity constant 0.5 with results [ 0.58775     0.535946    0.00834832  0.0095137 ]
+Running for 11 random training examples
+Run 0 for step 0.5 and 11 examples.
+Run 1 for step 0.5 and 11 examples.
+Run 2 for step 0.5 and 11 examples.
+Run 3 for step 0.5 and 11 examples.
+Run 4 for step 0.5 and 11 examples.
+Run 5 for step 0.5 and 11 examples.
+Run 6 for step 0.5 and 11 examples.
+Run 7 for step 0.5 and 11 examples.
+Run 8 for step 0.5 and 11 examples.
+Run 9 for step 0.5 and 11 examples.
+Run 10 for step 0.5 and 11 examples.
+Run 11 for step 0.5 and 11 examples.
+Run 12 for step 0.5 and 11 examples.
+Run 13 for step 0.5 and 11 examples.
+Run 14 for step 0.5 and 11 examples.
+Run 15 for step 0.5 and 11 examples.
+Run 16 for step 0.5 and 11 examples.
+Run 17 for step 0.5 and 11 examples.
+Run 18 for step 0.5 and 11 examples.
+Run 19 for step 0.5 and 11 examples.
+Optimization finished for 11 examples and modularity constant 0.5 with results [ 0.63975     0.58785011  0.00869019  0.00960407]
+Running for 14 random training examples
+Run 0 for step 0.5 and 14 examples.
+Run 1 for step 0.5 and 14 examples.
+Run 2 for step 0.5 and 14 examples.
+Run 3 for step 0.5 and 14 examples.
+Run 4 for step 0.5 and 14 examples.
+Run 5 for step 0.5 and 14 examples.
+Run 6 for step 0.5 and 14 examples.
+Run 7 for step 0.5 and 14 examples.
+Run 8 for step 0.5 and 14 examples.
+Run 9 for step 0.5 and 14 examples.
+Run 10 for step 0.5 and 14 examples.
+Run 11 for step 0.5 and 14 examples.
+Run 12 for step 0.5 and 14 examples.
+Run 13 for step 0.5 and 14 examples.
+Run 14 for step 0.5 and 14 examples.
+Run 15 for step 0.5 and 14 examples.
+Run 16 for step 0.5 and 14 examples.
+Run 17 for step 0.5 and 14 examples.
+Run 18 for step 0.5 and 14 examples.
+Run 19 for step 0.5 and 14 examples.
+Optimization finished for 14 examples and modularity constant 0.5 with results [ 0.67285     0.62134045  0.00700724  0.00756174]
+Running for 17 random training examples
+Run 0 for step 0.5 and 17 examples.
+Run 1 for step 0.5 and 17 examples.
+Run 2 for step 0.5 and 17 examples.
+Run 3 for step 0.5 and 17 examples.
+Run 4 for step 0.5 and 17 examples.
+Run 5 for step 0.5 and 17 examples.
+Run 6 for step 0.5 and 17 examples.
+Run 7 for step 0.5 and 17 examples.
+Run 8 for step 0.5 and 17 examples.
+Run 9 for step 0.5 and 17 examples.
+Run 10 for step 0.5 and 17 examples.
+Run 11 for step 0.5 and 17 examples.
+Run 12 for step 0.5 and 17 examples.
+Run 13 for step 0.5 and 17 examples.
+Run 14 for step 0.5 and 17 examples.
+Run 15 for step 0.5 and 17 examples.
+Run 16 for step 0.5 and 17 examples.
+Run 17 for step 0.5 and 17 examples.
+Run 18 for step 0.5 and 17 examples.
+Run 19 for step 0.5 and 17 examples.
+Optimization finished for 17 examples and modularity constant 0.5 with results [ 0.6681      0.61597776  0.00815043  0.00947084]
+Running for 20 random training examples
+Run 0 for step 0.5 and 20 examples.
+Run 1 for step 0.5 and 20 examples.
+Run 2 for step 0.5 and 20 examples.
+Run 3 for step 0.5 and 20 examples.
+Run 4 for step 0.5 and 20 examples.
+Run 5 for step 0.5 and 20 examples.
+Run 6 for step 0.5 and 20 examples.
+Run 7 for step 0.5 and 20 examples.
+Run 8 for step 0.5 and 20 examples.
+Run 9 for step 0.5 and 20 examples.
+Run 10 for step 0.5 and 20 examples.
+Run 11 for step 0.5 and 20 examples.
+Run 12 for step 0.5 and 20 examples.
+Run 13 for step 0.5 and 20 examples.
+Run 14 for step 0.5 and 20 examples.
+Run 15 for step 0.5 and 20 examples.
+Run 16 for step 0.5 and 20 examples.
+Run 17 for step 0.5 and 20 examples.
+Run 18 for step 0.5 and 20 examples.
+Run 19 for step 0.5 and 20 examples.
+Optimization finished for 20 examples and modularity constant 0.5 with results [ 0.68375     0.63106051  0.00584417  0.00741491]

@@ -1,0 +1,96 @@
+Running for citeseer with 10 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 10 percent test examples.
+Run 1 for step 0.0 and 10 percent test examples.
+Run 2 for step 0.0 and 10 percent test examples.
+Run 3 for step 0.0 and 10 percent test examples.
+Run 4 for step 0.0 and 10 percent test examples.
+Run 5 for step 0.0 and 10 percent test examples.
+Run 6 for step 0.0 and 10 percent test examples.
+Run 7 for step 0.0 and 10 percent test examples.
+Run 8 for step 0.0 and 10 percent test examples.
+Run 9 for step 0.0 and 10 percent test examples.
+Optimization finished for 10 percent test examples and modularity constant 0.0 with results [ 0.70741577  0.74824542  0.01215147  0.0136246 ]
+Running for citeseer with 10 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 10 percent test examples.
+Run 1 for step 0.1 and 10 percent test examples.
+Run 2 for step 0.1 and 10 percent test examples.
+Run 3 for step 0.1 and 10 percent test examples.
+Run 4 for step 0.1 and 10 percent test examples.
+Run 5 for step 0.1 and 10 percent test examples.
+Run 6 for step 0.1 and 10 percent test examples.
+Run 7 for step 0.1 and 10 percent test examples.
+Run 8 for step 0.1 and 10 percent test examples.
+Run 9 for step 0.1 and 10 percent test examples.
+Optimization finished for 10 percent test examples and modularity constant 0.1 with results [ 0.71101365  0.74871269  0.02527714  0.02331553]
+Running for citeseer with 30 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 30 percent test examples.
+Run 1 for step 0.0 and 30 percent test examples.
+Run 2 for step 0.0 and 30 percent test examples.
+Run 3 for step 0.0 and 30 percent test examples.
+Run 4 for step 0.0 and 30 percent test examples.
+Run 5 for step 0.0 and 30 percent test examples.
+Run 6 for step 0.0 and 30 percent test examples.
+Run 7 for step 0.0 and 30 percent test examples.
+Run 8 for step 0.0 and 30 percent test examples.
+Run 9 for step 0.0 and 30 percent test examples.
+Optimization finished for 30 percent test examples and modularity constant 0.0 with results [ 0.73073687  0.76504318  0.00497871  0.00512521]
+Running for citeseer with 30 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 30 percent test examples.
+Run 1 for step 0.1 and 30 percent test examples.
+Run 2 for step 0.1 and 30 percent test examples.
+Run 3 for step 0.1 and 30 percent test examples.
+Run 4 for step 0.1 and 30 percent test examples.
+Run 5 for step 0.1 and 30 percent test examples.
+Run 6 for step 0.1 and 30 percent test examples.
+Run 7 for step 0.1 and 30 percent test examples.
+Run 8 for step 0.1 and 30 percent test examples.
+Run 9 for step 0.1 and 30 percent test examples.
+Optimization finished for 30 percent test examples and modularity constant 0.1 with results [ 0.67501061  0.72187835  0.01209215  0.01262475]
+Running for citeseer with 50 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 50 percent test examples.
+Run 1 for step 0.0 and 50 percent test examples.
+Run 2 for step 0.0 and 50 percent test examples.
+Run 3 for step 0.0 and 50 percent test examples.
+Run 4 for step 0.0 and 50 percent test examples.
+Run 5 for step 0.0 and 50 percent test examples.
+Run 6 for step 0.0 and 50 percent test examples.
+Run 7 for step 0.0 and 50 percent test examples.
+Run 8 for step 0.0 and 50 percent test examples.
+Run 9 for step 0.0 and 50 percent test examples.
+Optimization finished for 50 percent test examples and modularity constant 0.0 with results [ 0.66423971  0.70623509  0.00283844  0.00308314]
+Running for citeseer with 50 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 50 percent test examples.
+Run 1 for step 0.1 and 50 percent test examples.
+Run 2 for step 0.1 and 50 percent test examples.
+Run 3 for step 0.1 and 50 percent test examples.
+Run 4 for step 0.1 and 50 percent test examples.
+Run 5 for step 0.1 and 50 percent test examples.
+Run 6 for step 0.1 and 50 percent test examples.
+Run 7 for step 0.1 and 50 percent test examples.
+Run 8 for step 0.1 and 50 percent test examples.
+Run 9 for step 0.1 and 50 percent test examples.
+Optimization finished for 50 percent test examples and modularity constant 0.1 with results [ 0.6712833   0.71932577  0.00321219  0.00369372]
+Running for citeseer with 70 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 70 percent test examples.
+Run 1 for step 0.0 and 70 percent test examples.
+Run 2 for step 0.0 and 70 percent test examples.
+Run 3 for step 0.0 and 70 percent test examples.
+Run 4 for step 0.0 and 70 percent test examples.
+Run 5 for step 0.0 and 70 percent test examples.
+Run 6 for step 0.0 and 70 percent test examples.
+Run 7 for step 0.0 and 70 percent test examples.
+Run 8 for step 0.0 and 70 percent test examples.
+Run 9 for step 0.0 and 70 percent test examples.
+Optimization finished for 70 percent test examples and modularity constant 0.0 with results [ 0.62843467  0.65812512  0.00348908  0.00289557]
+Running for citeseer with 70 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 70 percent test examples.
+Run 1 for step 0.1 and 70 percent test examples.
+Run 2 for step 0.1 and 70 percent test examples.
+Run 3 for step 0.1 and 70 percent test examples.
+Run 4 for step 0.1 and 70 percent test examples.
+Run 5 for step 0.1 and 70 percent test examples.
+Run 6 for step 0.1 and 70 percent test examples.
+Run 7 for step 0.1 and 70 percent test examples.
+Run 8 for step 0.1 and 70 percent test examples.
+Run 9 for step 0.1 and 70 percent test examples.
+Optimization finished for 70 percent test examples and modularity constant 0.1 with results [ 0.63301097  0.65839161  0.00358512  0.00308811]

@@ -1,0 +1,138 @@
+For 5 examples
+
+Run 0: 		0.551, Elapsed time: 		26.860536336898804
+Run 1: 		0.544, Elapsed time: 		25.754472970962524
+Run 2: 		0.505, Elapsed time: 		25.37045121192932
+Run 3: 		0.584, Elapsed time: 		25.271445274353027
+Run 4: 		0.592, Elapsed time: 		25.183255910873413
+Run 5: 		0.663, Elapsed time: 		23.239036798477173
+Run 6: 		0.565, Elapsed time: 		23.275036334991455
+Run 7: 		0.409, Elapsed time: 		23.2460355758667
+Run 8: 		0.615, Elapsed time: 		23.270034790039062
+Run 9: 		0.631, Elapsed time: 		23.16304039955139
+Run 10: 		0.602, Elapsed time: 		23.27603578567505
+Run 11: 		0.57, Elapsed time: 		23.202038288116455
+Run 12: 		0.567, Elapsed time: 		23.17503333091736
+Run 13: 		0.498, Elapsed time: 		23.25303888320923
+Run 14: 		0.618, Elapsed time: 		23.279037475585938
+Run 15: 		0.562, Elapsed time: 		23.35203719139099
+Run 16: 		0.566, Elapsed time: 		23.260035276412964
+Run 17: 		0.63, Elapsed time: 		23.14903497695923
+Run 18: 		0.63, Elapsed time: 		23.22403621673584
+Run 19: 		0.521, Elapsed time: 		23.248036861419678
+Final test results: 0.57115 +/- 0.01302 (sem)
+For 8 examples
+
+Run 0: 		0.577, Elapsed time: 		23.05803370475769
+Run 1: 		0.687, Elapsed time: 		23.10503602027893
+Run 2: 		0.523, Elapsed time: 		23.049038410186768
+Run 3: 		0.661, Elapsed time: 		23.123038053512573
+Run 4: 		0.682, Elapsed time: 		23.120036363601685
+Run 5: 		0.703, Elapsed time: 		23.24103593826294
+Run 6: 		0.639, Elapsed time: 		23.011035203933716
+Run 7: 		0.628, Elapsed time: 		23.24103856086731
+Run 8: 		0.577, Elapsed time: 		23.140039205551147
+Run 9: 		0.653, Elapsed time: 		23.29103708267212
+Run 10: 		0.642, Elapsed time: 		23.261035442352295
+Run 11: 		0.689, Elapsed time: 		23.141035795211792
+Run 12: 		0.68, Elapsed time: 		23.20203709602356
+Run 13: 		0.671, Elapsed time: 		23.31203532218933
+Run 14: 		0.604, Elapsed time: 		23.28303861618042
+Run 15: 		0.712, Elapsed time: 		23.163036823272705
+Run 16: 		0.652, Elapsed time: 		23.335036277770996
+Run 17: 		0.648, Elapsed time: 		23.03803586959839
+Run 18: 		0.606, Elapsed time: 		23.29903769493103
+Run 19: 		0.588, Elapsed time: 		23.299036502838135
+Final test results: 0.64110 +/- 0.01098 (sem)
+For 11 examples
+
+Run 0: 		0.695, Elapsed time: 		22.949039220809937
+Run 1: 		0.7, Elapsed time: 		23.092036962509155
+Run 2: 		0.582, Elapsed time: 		23.11003851890564
+Run 3: 		0.74, Elapsed time: 		22.900036573410034
+Run 4: 		0.762, Elapsed time: 		22.927035331726074
+Run 5: 		0.744, Elapsed time: 		22.951037645339966
+Run 6: 		0.717, Elapsed time: 		23.11703848838806
+Run 7: 		0.668, Elapsed time: 		22.989037036895752
+Run 8: 		0.776, Elapsed time: 		22.91003656387329
+Run 9: 		0.655, Elapsed time: 		22.93403673171997
+Run 10: 		0.677, Elapsed time: 		22.940038919448853
+Run 11: 		0.687, Elapsed time: 		22.878036975860596
+Run 12: 		0.746, Elapsed time: 		22.86803412437439
+Run 13: 		0.711, Elapsed time: 		23.065040349960327
+Run 14: 		0.717, Elapsed time: 		23.05803942680359
+Run 15: 		0.655, Elapsed time: 		22.994038581848145
+Run 16: 		0.683, Elapsed time: 		23.12003469467163
+Run 17: 		0.73, Elapsed time: 		22.941038131713867
+Run 18: 		0.658, Elapsed time: 		22.992038011550903
+Run 19: 		0.695, Elapsed time: 		23.07703709602356
+Final test results: 0.69990 +/- 0.01009 (sem)
+For 14 examples
+
+Run 0: 		0.765, Elapsed time: 		22.818033695220947
+Run 1: 		0.703, Elapsed time: 		22.799038410186768
+Run 2: 		0.715, Elapsed time: 		22.776036739349365
+Run 3: 		0.714, Elapsed time: 		22.776036739349365
+Run 4: 		0.674, Elapsed time: 		22.85803532600403
+Run 5: 		0.7, Elapsed time: 		22.80503535270691
+Run 6: 		0.725, Elapsed time: 		22.77703857421875
+Run 7: 		0.642, Elapsed time: 		22.789036750793457
+Run 8: 		0.719, Elapsed time: 		22.838037490844727
+Run 9: 		0.646, Elapsed time: 		22.785035610198975
+Run 10: 		0.691, Elapsed time: 		22.82303762435913
+Run 11: 		0.73, Elapsed time: 		22.83103656768799
+Run 12: 		0.699, Elapsed time: 		22.710037231445312
+Run 13: 		0.733, Elapsed time: 		22.819035291671753
+Run 14: 		0.731, Elapsed time: 		22.76603603363037
+Run 15: 		0.706, Elapsed time: 		22.89003610610962
+Run 16: 		0.71, Elapsed time: 		22.773037672042847
+Run 17: 		0.752, Elapsed time: 		22.741035223007202
+Run 18: 		0.757, Elapsed time: 		22.791034698486328
+Run 19: 		0.752, Elapsed time: 		22.76903748512268
+Final test results: 0.71320 +/- 0.00742 (sem)
+For 17 examples
+
+Run 0: 		0.764, Elapsed time: 		22.663037300109863
+Run 1: 		0.713, Elapsed time: 		22.68503499031067
+Run 2: 		0.669, Elapsed time: 		22.77203631401062
+Run 3: 		0.714, Elapsed time: 		22.584035873413086
+Run 4: 		0.714, Elapsed time: 		22.632036924362183
+Run 5: 		0.731, Elapsed time: 		22.57703471183777
+Run 6: 		0.777, Elapsed time: 		22.673036813735962
+Run 7: 		0.728, Elapsed time: 		22.68103790283203
+Run 8: 		0.682, Elapsed time: 		22.71703577041626
+Run 9: 		0.668, Elapsed time: 		22.76603603363037
+Run 10: 		0.698, Elapsed time: 		22.71603775024414
+Run 11: 		0.724, Elapsed time: 		22.824036598205566
+Run 12: 		0.709, Elapsed time: 		22.630035638809204
+Run 13: 		0.768, Elapsed time: 		22.74703621864319
+Run 14: 		0.683, Elapsed time: 		22.71903944015503
+Run 15: 		0.733, Elapsed time: 		22.65603542327881
+Run 16: 		0.703, Elapsed time: 		22.684034824371338
+Run 17: 		0.732, Elapsed time: 		22.57103729248047
+Run 18: 		0.684, Elapsed time: 		22.760035037994385
+Run 19: 		0.735, Elapsed time: 		22.667036056518555
+Final test results: 0.71645 +/- 0.00696 (sem)
+For 20 examples
+
+Run 0: 		0.752, Elapsed time: 		22.537038803100586
+Run 1: 		0.764, Elapsed time: 		22.530035257339478
+Run 2: 		0.753, Elapsed time: 		22.477035999298096
+Run 3: 		0.771, Elapsed time: 		22.559036016464233
+Run 4: 		0.766, Elapsed time: 		22.53003764152527
+Run 5: 		0.769, Elapsed time: 		22.54303550720215
+Run 6: 		0.76, Elapsed time: 		22.49203610420227
+Run 7: 		0.76, Elapsed time: 		22.635036945343018
+Run 8: 		0.735, Elapsed time: 		22.442036151885986
+Run 9: 		0.711, Elapsed time: 		22.504034519195557
+Run 10: 		0.782, Elapsed time: 		22.56503677368164
+Run 11: 		0.709, Elapsed time: 		22.710036754608154
+Run 12: 		0.741, Elapsed time: 		22.498034238815308
+Run 13: 		0.753, Elapsed time: 		22.67403817176819
+Run 14: 		0.741, Elapsed time: 		22.506035089492798
+Run 15: 		0.701, Elapsed time: 		22.586034774780273
+Run 16: 		0.746, Elapsed time: 		22.673035144805908
+Run 17: 		0.649, Elapsed time: 		22.517035722732544
+Run 18: 		0.769, Elapsed time: 		22.44903540611267
+Run 19: 		0.746, Elapsed time: 		22.6260347366333
+Final test results: 0.74390 +/- 0.00695 (sem)
