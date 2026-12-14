@@ -1,0 +1,96 @@
+Running for cora with 10 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 10 percent test examples.
+Run 1 for step 0.0 and 10 percent test examples.
+Run 2 for step 0.0 and 10 percent test examples.
+Run 3 for step 0.0 and 10 percent test examples.
+Run 4 for step 0.0 and 10 percent test examples.
+Run 5 for step 0.0 and 10 percent test examples.
+Run 6 for step 0.0 and 10 percent test examples.
+Run 7 for step 0.0 and 10 percent test examples.
+Run 8 for step 0.0 and 10 percent test examples.
+Run 9 for step 0.0 and 10 percent test examples.
+Optimization finished for 10 percent test examples and modularity constant 0.0 with results [ 0.82926468  0.8468159   0.01415897  0.01312037]
+Running for cora with 10 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 10 percent test examples.
+Run 1 for step 0.1 and 10 percent test examples.
+Run 2 for step 0.1 and 10 percent test examples.
+Run 3 for step 0.1 and 10 percent test examples.
+Run 4 for step 0.1 and 10 percent test examples.
+Run 5 for step 0.1 and 10 percent test examples.
+Run 6 for step 0.1 and 10 percent test examples.
+Run 7 for step 0.1 and 10 percent test examples.
+Run 8 for step 0.1 and 10 percent test examples.
+Run 9 for step 0.1 and 10 percent test examples.
+Optimization finished for 10 percent test examples and modularity constant 0.1 with results [ 0.76923152  0.79774611  0.0211206   0.01965795]
+Running for cora with 30 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 30 percent test examples.
+Run 1 for step 0.0 and 30 percent test examples.
+Run 2 for step 0.0 and 30 percent test examples.
+Run 3 for step 0.0 and 30 percent test examples.
+Run 4 for step 0.0 and 30 percent test examples.
+Run 5 for step 0.0 and 30 percent test examples.
+Run 6 for step 0.0 and 30 percent test examples.
+Run 7 for step 0.0 and 30 percent test examples.
+Run 8 for step 0.0 and 30 percent test examples.
+Run 9 for step 0.0 and 30 percent test examples.
+Optimization finished for 30 percent test examples and modularity constant 0.0 with results [ 0.71961252  0.7523006   0.00668235  0.0066807 ]
+Running for cora with 30 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 30 percent test examples.
+Run 1 for step 0.1 and 30 percent test examples.
+Run 2 for step 0.1 and 30 percent test examples.
+Run 3 for step 0.1 and 30 percent test examples.
+Run 4 for step 0.1 and 30 percent test examples.
+Run 5 for step 0.1 and 30 percent test examples.
+Run 6 for step 0.1 and 30 percent test examples.
+Run 7 for step 0.1 and 30 percent test examples.
+Run 8 for step 0.1 and 30 percent test examples.
+Run 9 for step 0.1 and 30 percent test examples.
+Optimization finished for 30 percent test examples and modularity constant 0.1 with results [ 0.69801681  0.73503296  0.01553133  0.01563597]
+Running for cora with 50 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 50 percent test examples.
+Run 1 for step 0.0 and 50 percent test examples.
+Run 2 for step 0.0 and 50 percent test examples.
+Run 3 for step 0.0 and 50 percent test examples.
+Run 4 for step 0.0 and 50 percent test examples.
+Run 5 for step 0.0 and 50 percent test examples.
+Run 6 for step 0.0 and 50 percent test examples.
+Run 7 for step 0.0 and 50 percent test examples.
+Run 8 for step 0.0 and 50 percent test examples.
+Run 9 for step 0.0 and 50 percent test examples.
+Optimization finished for 50 percent test examples and modularity constant 0.0 with results [ 0.61997991  0.67220271  0.00765748  0.00681101]
+Running for cora with 50 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 50 percent test examples.
+Run 1 for step 0.1 and 50 percent test examples.
+Run 2 for step 0.1 and 50 percent test examples.
+Run 3 for step 0.1 and 50 percent test examples.
+Run 4 for step 0.1 and 50 percent test examples.
+Run 5 for step 0.1 and 50 percent test examples.
+Run 6 for step 0.1 and 50 percent test examples.
+Run 7 for step 0.1 and 50 percent test examples.
+Run 8 for step 0.1 and 50 percent test examples.
+Run 9 for step 0.1 and 50 percent test examples.
+Optimization finished for 50 percent test examples and modularity constant 0.1 with results [ 0.63115805  0.68676155  0.0049885   0.00455709]
+Running for cora with 70 random test examples and modularity value 0.0
+Run 0 for step 0.0 and 70 percent test examples.
+Run 1 for step 0.0 and 70 percent test examples.
+Run 2 for step 0.0 and 70 percent test examples.
+Run 3 for step 0.0 and 70 percent test examples.
+Run 4 for step 0.0 and 70 percent test examples.
+Run 5 for step 0.0 and 70 percent test examples.
+Run 6 for step 0.0 and 70 percent test examples.
+Run 7 for step 0.0 and 70 percent test examples.
+Run 8 for step 0.0 and 70 percent test examples.
+Run 9 for step 0.0 and 70 percent test examples.
+Optimization finished for 70 percent test examples and modularity constant 0.0 with results [ 0.55644549  0.59276929  0.00406024  0.00227892]
+Running for cora with 70 random test examples and modularity value 0.1
+Run 0 for step 0.1 and 70 percent test examples.
+Run 1 for step 0.1 and 70 percent test examples.
+Run 2 for step 0.1 and 70 percent test examples.
+Run 3 for step 0.1 and 70 percent test examples.
+Run 4 for step 0.1 and 70 percent test examples.
+Run 5 for step 0.1 and 70 percent test examples.
+Run 6 for step 0.1 and 70 percent test examples.
+Run 7 for step 0.1 and 70 percent test examples.
+Run 8 for step 0.1 and 70 percent test examples.
+Run 9 for step 0.1 and 70 percent test examples.
+Optimization finished for 70 percent test examples and modularity constant 0.1 with results [ 0.56237488  0.60047435  0.00425218  0.00321779]

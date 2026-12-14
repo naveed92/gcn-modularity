@@ -1,0 +1,5 @@
+Intel Xeon CPU E5-2609 0 @ 2.40 Ghz core i7
+Cache size: 10240
+Cpu core: 4
+32GB ram
+GPU: GTX 1080 8 gb ram

@@ -3,7 +3,8 @@
 import argparse
 import torch
 import numpy as np
-from src.utils import preprocess_adj, preprocess_features, sparse_mx_to_torch_sparse_tensor, load_data, accuracy
+from src.utils import preprocess_adj, preprocess_features, sparse_mx_to_torch_sparse_tensor, load_data, accuracy, \
+    chebyshev_polynomials, split_data
 import torch.nn.functional as F
 import time
 from src.models import GCN, GCNMod, GCNAux
@@ -28,137 +29,86 @@ parser.add_argument('--hidden', type=int, default=16,
                     help='Number of hidden units.')
 parser.add_argument('--dropout', type=float, default=0.5,
                     help='Dropout rate (1 - keep probability).')
-parser.add_argument('--n_label_per_class', type=int, default=20,
-                    help='Number of positive samples per class')
+parser.add_argument('--encoder', type=str, default='gcn', choices=['gcn', 'cheb'],
+                    help='Graph convolution to use: gcn or cheb (ChebNet)')
+parser.add_argument('--cheb_order', type=int, default=2,
+                    help='Order of the Chebyshev polynomials, for --encoder cheb')
+parser.add_argument('--n_label_per_class', type=int, nargs='+', default=[20],
+                    help='Number of training labels per class. Several values run one after the other')
 parser.add_argument('--weight', type=float, default=0.0,
-                    help='Weight of modularity loss')
-"""
-parser.add_argument('--model_type', type=str, default='gcn',
-                    help='Select model type from: gcn, gcn_mod, gcn_aux')
-"""
+                    help='Weight of modularity loss (alpha in the paper)')
+parser.add_argument('--aux', action='store_true', default=False,
+                    help='Compute the modularity loss on an auxiliary layer instead of the output layer')
+parser.add_argument('--runs', type=int, default=1,
+                    help='Number of runs to average, each with a new random split')
 
 args = parser.parse_args()
-
-if args.weight == 0.0:
-    args.model_type = 'gcn'
-else:
-    args.model_type == 'gcn_mod'
-
 args.cuda = not args.no_cuda and torch.cuda.is_available()
+device = torch.device('cuda' if args.cuda else 'cpu')
 
 np.random.seed(args.seed)
 torch.manual_seed(args.seed)
-if args.cuda:
-    torch.cuda.manual_seed(args.seed)
 
 # Load data
-dataset = args.dataset # cora, citeseer or pubmed
+adj, features, labels, _, _, _ = load_data(args.dataset)
 
-adj, features, labels, idx_train, idx_test, idx_val = load_data(dataset)
-
-idx_train, idx_test, idx_val = torch.LongTensor(idx_train), torch.LongTensor(idx_test), torch.LongTensor(idx_val)
-features = torch.FloatTensor(preprocess_features(features).toarray())
-
-n_nodes = adj.shape[1]
-n_features = features.shape[1]
+features = sparse_mx_to_torch_sparse_tensor(preprocess_features(features)).coalesce().to(device)
 n_class = labels.shape[1]
-
-adj_norm = sparse_mx_to_torch_sparse_tensor(preprocess_adj(adj))
 labels = torch.LongTensor([np.where(l)[0][0] if sum(l) > 0 else -1 for l in labels.toarray()])
 
-label_to_idx = {}
-for i in range(n_class):
-    idx = np.where(labels==i)[0]
-    label_to_idx[i] = idx
-
-idx_train = np.concatenate([np.random.choice(label_to_idx[i], size=args.n_label_per_class, replace=False) 
-                            for i in range(n_class)])
-idx_train.sort()
-
-if args.model_type == 'gcn':
-    model = GCN(nfeat=features.shape[1],
-                nhid=args.hidden,
-                nclass=n_class,
-                dropout=args.dropout)
-
-elif args.model_type == 'gcn_mod':
-    model = GCNMod(nfeat=features.shape[1],
-               nhid=args.hidden,
-               nclass=n_class,
-               dropout=args.dropout,
-               adj=adj,
-               weight=args.weight)
-               
-elif args.model_type == 'gcn_aux':
-    model = GCNAux(nfeat=features.shape[1],
-                   nhid=args.hidden,
-                   nclass=n_class,
-                   dropout=args.dropout,
-                   adj=adj,
-                   weight=args.weight)
-    
+if args.encoder == 'cheb':
+    support = [sparse_mx_to_torch_sparse_tensor(t).to(device) for t in chebyshev_polynomials(adj, args.cheb_order)]
 else:
-    model = None
-               
-optimizer = optim.Adam(model.parameters(),
-                       lr=args.lr, weight_decay=args.weight_decay)
-               
-if args.cuda:
-    model.cuda()
-    features = features.cuda()
-    adj_norm = adj_norm.cuda()
-    labels = labels.cuda()
-    idx_train = idx_train.cuda()
-    idx_val = idx_val.cuda()
-    idx_test = idx_test.cuda()
-    
-def train(epoch):
+    support = sparse_mx_to_torch_sparse_tensor(preprocess_adj(adj)).to(device)
+
+
+def build_model():
+    params = dict(nfeat=features.shape[1], nhid=args.hidden, nclass=n_class, dropout=args.dropout,
+                  cheb_order=args.cheb_order if args.encoder == 'cheb' else None)
+    if args.weight == 0.0:
+        return GCN(**params)
+    return (GCNAux if args.aux else GCNMod)(adj=adj, weight=args.weight, **params)
+
+
+def train(model, optimizer, epoch, y, idx_train, idx_val):
     t = time.time()
     model.train()
     optimizer.zero_grad()
-    
-    output = model(features, adj_norm)
-    
-    if args.model_type == 'gcn_aux':
-        output_aux = model.forward_aux(features, adj_norm)
-        loss_train = model.loss(output, output_aux, labels, idx_train)
-    else:
-        output_aux = None
-        loss_train = model.loss(output, labels, idx_train)
-
-    acc_train = accuracy(output[idx_train], labels[idx_train])
+    loss_train = model.loss(features, support, y, idx_train)
     loss_train.backward()
     optimizer.step()
 
-    if not args.fastmode:
-        # Evaluate validation set performance separately, deactivates dropout during validation run.
-        model.eval()
-        output = model(features, adj_norm)
+    if args.fastmode or args.runs > 1:
+        return
 
-    loss_val = F.nll_loss(output[idx_val], labels[idx_val])
-    acc_val = accuracy(output[idx_val], labels[idx_val])
+    # Evaluate separately, deactivates dropout
+    model.eval()
+    with torch.no_grad():
+        output = model(features, support)
     print('Epoch: {:04d}'.format(epoch+1),
           'loss_train: {:.4f}'.format(loss_train.item()),
-          'acc_train: {:.4f}'.format(acc_train.item()),
-          'loss_val: {:.4f}'.format(loss_val.item()),
-          'acc_val: {:.4f}'.format(acc_val.item()),
+          'acc_train: {:.4f}'.format(accuracy(output[idx_train], y[idx_train]).item()),
+          'loss_val: {:.4f}'.format(F.nll_loss(output[idx_val], y[idx_val]).item()),
+          'acc_val: {:.4f}'.format(accuracy(output[idx_val], y[idx_val]).item()),
           'time: {:.4f}s'.format(time.time() - t))
 
-def test():
+
+def run(n_label_per_class):
+    """Train on a new random split, return the test accuracy"""
+    idx_train, idx_test, idx_val = (idx.to(device) for idx in split_data(labels, n_label_per_class))
+    y = labels.to(device)
+    model = build_model().to(device)
+    optimizer = optim.Adam(model.param_groups(args.weight_decay), lr=args.lr)
+    for epoch in range(args.epochs):
+        train(model, optimizer, epoch, y, idx_train, idx_val)
     model.eval()
-    output = model(features, adj_norm)
-    loss_test = F.nll_loss(output[idx_test], labels[idx_test])
-    acc_test = accuracy(output[idx_test], labels[idx_test])
-    print("Test set results:",
-          "loss= {:.4f}".format(loss_test.item()),
-          "accuracy= {:.4f}".format(acc_test.item()))
+    with torch.no_grad():
+        output = model(features, support)
+    return accuracy(output[idx_test], y[idx_test]).item()
 
-# Train model
-t_total = time.time()
-for epoch in range(args.epochs):
-    train(epoch)
-print("Optimization Finished!")
-print("Total time elapsed: {:.4f}s".format(time.time() - t_total))
 
-# Testing
-test()
+for n in args.n_label_per_class:
+    t_total = time.time()
+    accs = [run(n) for _ in range(args.runs)]
+    print('{} labels per class: test accuracy {:.4f} +- {:.4f} (standard error, {} runs, {:.1f}s)'.format(
+        n, np.mean(accs), np.std(accs) / np.sqrt(len(accs)), len(accs), time.time() - t_total))
